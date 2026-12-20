@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Fail-closed starter policy.
+    // Build and test UID-based conversation membership rules before deployment.
+    // Never authorize access by a phone number supplied by the client.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
